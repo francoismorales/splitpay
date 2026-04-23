@@ -15,7 +15,6 @@ docker compose up --build
 
 - API: http://localhost:8000 (Swagger en /docs)
 - Frontend: http://localhost:3000
-- Postgres: puerto interno únicamente (uso `docker compose exec db psql ...` para inspeccionar)
 
 La primera vez tarda porque instala dependencias y corre las migraciones. Después arranca en segundos.
 
@@ -36,12 +35,12 @@ La primera vez tarda porque instala dependencias y corre las migraciones. Despu�
 - Tailwind CSS
 - Decimal.js (manejo de montos sin pérdida de precisión)
 
-**Infra**
+**Infraestructura**
 - Docker Compose: 3 servicios (db, backend, frontend)
 
 ### Por qué este stack
 
-Elegí FastAPI porque venía con fecha de entrega corta y no podía perder tiempo escribiendo boilerplate de validación. Pydantic me resuelve los DTOs, los docs en `/docs` salen gratis, el tipado me atrapa errores en tiempo de desarrollo. Para mover plata, menos superficie de error = mejor.
+Elegí FastAPI porque venía con fecha de entrega corta y es una solución potente y rapida de implementar.
 
 React + TypeScript porque es lo que mejor conozco y porque el tipado fuerte del extremo a extremo (backend Pydantic ↔ frontend TypeScript) me daba confianza al refactorizar.
 
